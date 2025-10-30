@@ -1,0 +1,80 @@
+# Common
+server:
+  port: 8080
+
+app:
+  name: pg-transaction-service
+  cache:
+    local:
+      enable: true
+      timeoutSeconds: 300
+
+management:
+  endpoint:
+    health:
+      show-details: always
+      group:
+        readiness:
+          include: redis
+        liveness:
+          include: redis
+
+spring:
+  main:
+    allow-circular-references: true
+  cache:
+    type: redis
+  redis:
+    host: 127.0.0.1
+    port: 6379
+    timeout: 100
+    cluster:
+      nodes: ''
+      max-redirects: 12
+    max:
+      idle: 1000
+      total: 1000
+      wait:
+        milis: 1000
+    min:
+      idle:
+    redisson:
+      acquisition:
+        time: 60000
+      unlock:
+        after:
+          time: 50000
+    redissonSSL: redis://
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: jdbc:oracle:thin:@//localhost:1521/paygwnp
+    username: PGW_TXN_QC
+    password: vHJ35SpHJ3DE
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 30
+      idle-timeout: 60000
+      connection-timeout: 30000
+      pool-name: HikariOraclePool
+
+# Call api config
+api:
+  call:
+    request:
+      timeout:
+        milliseconds: 120000
+      pool-size: 50
+
+redis:
+  cache:
+    txn:
+      update:
+        device:
+          timeout:
+            milliseconds: 300000
+
+# Executor
+thread:
+  executor:
+    concurrency: 12
+
